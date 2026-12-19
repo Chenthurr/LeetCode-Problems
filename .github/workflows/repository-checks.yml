@@ -1,0 +1,23 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  readme-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate README solution links
+        run: python scripts/check_readme_links.py
+      - name: Run maintenance tests
+        run: python -m unittest discover -s tests -v
