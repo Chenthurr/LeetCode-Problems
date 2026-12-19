@@ -4,7 +4,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-LINK_PATTERN = re.compile(r"https://github\\.com/Chenthurr/LeetCode-Problems/tree/(main|master)/([^\\s)]+)")
+LINK_PATTERN = re.compile(r"https://github\.com/Chenthurr/LeetCode-Problems/tree/(main|master)/([^\s)]+)")
 
 
 def find_broken_links(readme_text: str, root: Path = ROOT) -> list[str]:
